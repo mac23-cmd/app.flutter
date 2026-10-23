@@ -1,6 +1,7 @@
 
 // flutter run -d chrome
 
+import 'package:app/pergunta_page.dart';
 import 'package:flutter/material.dart';
 // ignore: unused_import
 import 'treino_page.dart';
@@ -117,32 +118,43 @@ class HomePage extends StatelessWidget {
           Center(
             child: Transform.translate(
               offset: const Offset(0, 300),
-              child: Container(
-                width: 246,
-                height: 83,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFFFFF),
-                  borderRadius: BorderRadius.circular(100),
-                  boxShadow: const [
-                    BoxShadow(
-                      blurRadius: 10,
-                      offset: Offset(0, 10),
-                      color: Colors.black26,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context, 
+                    MaterialPageRoute(
+                      builder: (context) => const PerguntaPage(),
                     ),
-                  ],
-                ),
+                  );
+                },
 
-                child: Column(
-                  children: [
-                    const SizedBox(height: 10),
-
-                    const Text(
-                      '+ Perguntas',
-                      style: TextStyle(
-                        fontSize: 36,
+                child: Container(
+                  width: 246,
+                  height: 83,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFFFFF),
+                    borderRadius: BorderRadius.circular(100),
+                    boxShadow: const [
+                      BoxShadow(
+                        blurRadius: 10,
+                        offset: Offset(0, 10),
+                        color: Colors.black26,
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
+
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 10),
+
+                      const Text(
+                        '+ Perguntas',
+                        style: TextStyle(
+                          fontSize: 36,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
