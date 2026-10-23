@@ -2,6 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'ingles_page.dart';
+import 'espanhol_page.dart';
 
 class TreinoPage extends StatelessWidget {
   const TreinoPage({super.key});
@@ -74,7 +76,12 @@ class TreinoPage extends StatelessWidget {
               offset: const Offset(0, -50),
               child: GestureDetector(
                 onTap: () {
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const InglesPage(),
+                    ),
+                  );
                 },
                 child: Stack(
                   alignment: Alignment.center,
@@ -104,7 +111,12 @@ class TreinoPage extends StatelessWidget {
               offset: const Offset(0, 160),
               child: GestureDetector(
                 onTap: () {
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const EspanholPage(),
+                    ),
+                  );
                 },
                 child: Stack(
                   alignment: Alignment.center,
