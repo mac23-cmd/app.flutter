@@ -34,12 +34,38 @@ class PerguntaPage extends StatelessWidget {
           ),
 
           // TÍTULO DA TELA
-          const Center(
-            child: Text(
-              'Perguntas',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
+          Center(
+            child: Transform.translate(
+              offset: Offset(0, -200),
+              child: Container(
+                width: 300,
+                height: 200,
+                decoration: BoxDecoration(
+                  color: Color(0xFFFFFFFF),
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(10),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      'Cadastrar frase',
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    TextField(
+                      decoration: InputDecoration(
+                        labelText: 'Frase em português',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
