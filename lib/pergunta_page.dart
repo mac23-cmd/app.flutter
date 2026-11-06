@@ -39,7 +39,7 @@ class PerguntaPage extends StatelessWidget {
               offset: Offset(0, -200),
               child: Container(
                 width: 300,
-                height: 200,
+                height: 150,
                 decoration: BoxDecoration(
                   color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.all(
@@ -69,6 +69,19 @@ class PerguntaPage extends StatelessWidget {
               ),
             ),
           ),
+
+          Center(
+            child: Transform.translate(
+              offset: Offset(0, 400),
+              child: Container(
+                width: 200,
+                height: 100,
+                decoration: BoxDecoration(
+                  
+                )
+              )
+            )
+          )
         ],
       ),
     );
