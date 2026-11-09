@@ -92,3 +92,4 @@ flutter:
   assets: 
     - assets/elipse_verde_agua.svg
     - assets/elipse_vermelha.svg
+    - data/frases.csv
