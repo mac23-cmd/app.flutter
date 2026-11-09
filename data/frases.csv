@@ -1,4 +1,4 @@
-﻿Hi,Hola,Oi
+Hi,Hola,Oi
 Good morning,Buenos días,Bom dia
 Good afternoon,Buenas tardes,Boa tarde
 Goodnight,Buenas noches,Boa noite
@@ -16,24 +16,24 @@ Notebook,Cuaderno,Caderno
 Teacher,Profesor,Professor(a)
 Bread with cheese,Pan con queso,Pão com queijo
 Lunch,Almuerzo,Almoço
-,Desayuno,Café da manhã
-,Merienda,Café da tarde
-,Cenar,Jantar
+Breakfast,Desayuno,Café da manhã
+Afternoon coffee,Merienda,Café da tarde
+Dinner,Cenar,Jantar
 Father,Padre,Pai
-,Madre,Mãe
-,Hijo/Hija,Filho/Filha
-,Abuela,Vó
-,Abuelo,Vô
-,Tío,Tio
-,Tía,Tia
-,Gracias,Obrigado
-,Por favor,Por favor
-,Adiós,Tchau
+Mother,Madre,Mãe
+Son/Daughter,Hijo/Hija,Filho/Filha
+Grandmother,Abuela,Vó
+Grandfather,Abuelo,Vô
+Uncle,Tío,Tio
+Aunt,Tía,Tia
+Thanks,Gracias,Obrigado
+Please,Por favor,Por favor
+Goodbye,Adiós,Tchau
 I,Yo,Eu
-,É/Ella,Ele/Ela
+He/She,É/Ella,Ele/Ela
 You,Tú,Você
 We,Nosotros,Nós
-,Ellos/Ellas,Eles/Elas
+They,Ellos/Ellas,Eles/Elas
 Water,Agua,Água
 Yes,Sí,Sim
 No,No ,Não
@@ -48,15 +48,15 @@ Green,Verde,Verde
 Yellow,Amarilla,Amarelo
 Red,Rojo,Vermelho
 Purple,Morado,Roxo
-,Hoy,Hoje
-,Ayer,Ontem
-,Mañana,Amanhã
-,Lunes,Segunda-feira
-,Martes,Terça-feira
-,Miércoles,Quarta-Feira
-,Jueves, Quinta-feira
-,Viernes,Sexta-feira
-,Sábado,Sábado
+Today,Hoy,Hoje
+Yesterday,Ayer,Ontem
+Tomorrow,Mañana,Amanhã
+Monday,Lunes,Segunda-feira
+Tuesday,Martes,Terça-feira
+Wednesday,Miércoles,Quarta-Feira
+Thursday,Jueves, Quinta-feira
+Friday,Viernes,Sexta-feira
+Saturday,Sábado,Sábado
 Sunday,Domingo,Domingo
 Family,Familia,Família
 Food,Alimento,Comida
