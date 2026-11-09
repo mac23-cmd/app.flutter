@@ -72,16 +72,30 @@ class PerguntaPage extends StatelessWidget {
 
           Center(
             child: Transform.translate(
-              offset: Offset(0, 400),
+              offset: Offset(0, 200),
               child: Container(
                 width: 200,
                 height: 100,
                 decoration: BoxDecoration(
-                  
-                )
-              )
-            )
-          )
+                  color: Color(0xFFFFFFFF),
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(100),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    const Text(
+                      'Proximo',
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
