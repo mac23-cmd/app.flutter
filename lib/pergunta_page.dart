@@ -1,4 +1,5 @@
 
+import 'package:app/pergunta1_page.dart';
 import 'package:flutter/material.dart';
 
 class PerguntaPage extends StatelessWidget {
@@ -39,7 +40,7 @@ class PerguntaPage extends StatelessWidget {
               offset: Offset(0, -200),
               child: Container(
                 width: 300,
-                height: 150,
+                height: 170,
                 decoration: BoxDecoration(
                   color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.all(
@@ -60,7 +61,16 @@ class PerguntaPage extends StatelessWidget {
 
                     TextField(
                       decoration: InputDecoration(
-                        labelText: 'Frase em português',
+                        labelText: 'Frase em inglês',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    TextField(
+                      decoration: InputDecoration(
+                        labelText: 'Frase em espanhol',
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -73,25 +83,43 @@ class PerguntaPage extends StatelessWidget {
           Center(
             child: Transform.translate(
               offset: Offset(0, 200),
-              child: Container(
-                width: 200,
-                height: 100,
-                decoration: BoxDecoration(
-                  color: Color(0xFFFFFFFF),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(100),
-                  ),
-                ),
-                child: Column(
-                  children: [
-                    const Text(
-                      'Proximo',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context, 
+                    MaterialPageRoute(
+                      builder: (context) => const Pergunta1Page(),
                     ),
-                  ],
+                  );
+                },
+                child: Container(
+                  width: 200,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    color: Color(0xFFFFFFFF),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(100),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const SizedBox(height: 30),
+
+                      const Text(
+                        '       Proximo',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(height: 1),
+                      const Icon(
+                        Icons.arrow_forward,
+                        size: 28,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
