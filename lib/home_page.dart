@@ -70,6 +70,22 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
+          Center(
+            child: Transform.translate(
+              offset: const Offset(0, 0),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image(
+                    image: AssetImage('assets/download.jfif'),
+                    width: 400,
+                    height: 300,
+                  ),
+                ],
+              ),
+            ),
+          ),
+
           // BOTÃO BRANCO
           Center(
             child: Transform.translate(
