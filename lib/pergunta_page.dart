@@ -40,7 +40,7 @@ class PerguntaPage extends StatelessWidget {
               offset: Offset(0, -200),
               child: Container(
                 width: 300,
-                height: 170,
+                height: 240,
                 decoration: BoxDecoration(
                   color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.all(
@@ -71,6 +71,15 @@ class PerguntaPage extends StatelessWidget {
                     TextField(
                       decoration: InputDecoration(
                         labelText: 'Frase em espanhol',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+
+                    const SizedBox(height: 20),
+
+                    TextField(
+                      decoration: InputDecoration(
+                        labelText: 'Tradução em Português',
                         border: OutlineInputBorder(),
                       ),
                     ),

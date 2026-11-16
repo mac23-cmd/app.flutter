@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:app/save_page.dart';
 
 class Pergunta1Page extends StatelessWidget{
   const Pergunta1Page({super.key});
@@ -33,35 +34,53 @@ class Pergunta1Page extends StatelessWidget{
 
           Center(
             child: Transform.translate(
-              offset: Offset(0, -200),
-              child: Container(
-                width: 300,
-                height: 105,
-                decoration: BoxDecoration(
-                  color: Color(0xFFFFFFFF),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(10),
+              offset: const Offset(0, 0),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image(
+                    image: AssetImage('assets/cerebro.png'),
+                    width: 400,
+                    height: 300,
                   ),
-                ),
-                child: Column(
-                  children: [
-                    const Text(
-                      'Tradução da frase',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                ],
+              ),
+            ),
+          ),
 
-                    const SizedBox(height: 20),
-
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: 'Tradução para português',
-                        border: OutlineInputBorder(),
-                      ),
+          Center(
+            child: Transform.translate(
+              offset: Offset(0, 200),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context, 
+                    MaterialPageRoute(
+                      builder: (context) => const SavePage(),
                     ),
-                  ],
+                  );
+                },
+                  child: Container(
+                  width: 246,
+                  height: 83,
+                  decoration: BoxDecoration(
+                    color: Color(0xFFFFFFFF),
+                    borderRadius: BorderRadius.all(
+                      Radius.circular(100),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 30),
+                      const Text(
+                        'Deseja salvar?',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
