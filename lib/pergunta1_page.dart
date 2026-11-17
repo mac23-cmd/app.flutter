@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:app/save_page.dart';
+import 'package:app/home_page.dart';
 
 class Pergunta1Page extends StatelessWidget{
   const Pergunta1Page({super.key});
@@ -53,11 +54,35 @@ class Pergunta1Page extends StatelessWidget{
               offset: Offset(0, 200),
               child: GestureDetector(
                 onTap: () {
-                  Navigator.push(
-                    context, 
-                    MaterialPageRoute(
-                      builder: (context) => const SavePage(),
-                    ),
+                  showDialog(
+                    context: context, 
+                    builder: (context) {
+                      return AlertDialog(
+                        title: const Text('Salvar Frase?'),
+                        content: const Text(
+                          'Deseja realmente salvar esta frase?',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: const Text('Cancelar'),
+                          ),
+
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+
+                              Navigator.pop(context);
+
+                              // Aqui ficará o código para salvar a frase.
+                            },
+                            child: const Text('Salvar'),
+                          ),
+                        ],
+                      );
+                    }
                   );
                 },
                   child: Container(
