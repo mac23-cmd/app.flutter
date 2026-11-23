@@ -34,7 +34,21 @@ class Pergunta1Page extends StatelessWidget{
 
           Center(
             child: Transform.translate(
-              offset: const Offset(0, 0),
+              offset: Offset(0, -250),
+              child: const Text(
+                'Education Card',
+                style: TextStyle(
+                  fontSize: 36,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ),
+
+          Center(
+            child: Transform.translate(
+              offset: const Offset(0, -50),
               child: Stack(
                 alignment: Alignment.center,
                 children: [
