@@ -1,0 +1,357 @@
+[
+  {
+    "ingles": "Hi",
+    "espanhol": "Hola",
+    "portugues": "Oi"
+  },
+  {
+    "ingles": "Good morning",
+    "espanhol": "Buenos días",
+    "portugues": "Bom dia"
+  },
+  {
+    "ingles": "Good afternoon",
+    "espanhol": "Buenas tardes",
+    "portugues": "Boa tarde"
+  },
+  {
+    "ingles": "Goodnight",
+    "espanhol": "Buenas noches",
+    "portugues": "Boa noite"
+  },
+  {
+    "ingles": "How are you?",
+    "espanhol": "Cómo estás?",
+    "portugues": "Como você está?"
+  },
+  {
+    "ingles": "What is your name?",
+    "espanhol": "Cuál es tu nombre?",
+    "portugues": "Qual o seu nome?"
+  },
+  {
+    "ingles": "How old are you?",
+    "espanhol": "Cuál es tu edad?",
+    "portugues": "Qual a sua idade?"
+  },
+  {
+    "ingles": "Coffee",
+    "espanhol": "Café",
+    "portugues": "Café"
+  },
+  {
+    "ingles": "Tea",
+    "espanhol": "Té",
+    "portugues": "Chá"
+  },
+  {
+    "ingles": "Bread",
+    "espanhol": "Pan",
+    "portugues": "Pão"
+  },
+  {
+    "ingles": "Cheese",
+    "espanhol": "Queso",
+    "portugues": "Queijo"
+  },
+  {
+    "ingles": "Cup",
+    "espanhol": "Taza",
+    "portugues": "Xícara"
+  },
+  {
+    "ingles": "Pencil",
+    "espanhol": "Lápiz",
+    "portugues": "Lápis"
+  },
+  {
+    "ingles": "Pencil",
+    "espanhol": "Bolígrafo",
+    "portugues": "Caneta"
+  },
+  {
+    "ingles": "Notebook",
+    "espanhol": "Cuaderno",
+    "portugues": "Caderno"
+  },
+  {
+    "ingles": "Teacher",
+    "espanhol": "Profesor",
+    "portugues": "Professor(a)"
+  },
+  {
+    "ingles": "Bread with cheese",
+    "espanhol": "Pan con queso",
+    "portugues": "Pão com queijo"
+  },
+  {
+    "ingles": "Lunch",
+    "espanhol": "Almuerzo",
+    "portugues": "Almoço"
+  },
+  {
+    "ingles": "Breakfast",
+    "espanhol": "Desayuno",
+    "portugues": "Café da manhã"
+  },
+  {
+    "ingles": "Afternoon coffee",
+    "espanhol": "Merienda",
+    "portugues": "Café da tarde"
+  },
+  {
+    "ingles": "Dinner",
+    "espanhol": "Cenar",
+    "portugues": "Jantar"
+  },
+  {
+    "ingles": "Father",
+    "espanhol": "Padre",
+    "portugues": "Pai"
+  },
+  {
+    "ingles": "Mother",
+    "espanhol": "Madre",
+    "portugues": "Mãe"
+  },
+  {
+    "ingles": "Son/Daughter",
+    "espanhol": "Hijo/Hija",
+    "portugues": "Filho/Filha"
+  },
+  {
+    "ingles": "Grandmother",
+    "espanhol": "Abuela",
+    "portugues": "Vó"
+  },
+  {
+    "ingles": "Grandfather",
+    "espanhol": "Abuelo",
+    "portugues": "Vô"
+  },
+  {
+    "ingles": "Uncle",
+    "espanhol": "Tío",
+    "portugues": "Tio"
+  },
+  {
+    "ingles": "Aunt",
+    "espanhol": "Tía",
+    "portugues": "Tia"
+  },
+  {
+    "ingles": "Thanks",
+    "espanhol": "Gracias",
+    "portugues": "Obrigado"
+  },
+  {
+    "ingles": "Please",
+    "espanhol": "Por favor",
+    "portugues": "Por favor"
+  },
+  {
+    "ingles": "Goodbye",
+    "espanhol": "Adiós",
+    "portugues": "Tchau"
+  },
+  {
+    "ingles": "I",
+    "espanhol": "Yo",
+    "portugues": "Eu"
+  },
+  {
+    "ingles": "He/She",
+    "espanhol": "É/Ella",
+    "portugues": "Ele/Ela"
+  },
+  {
+    "ingles": "You",
+    "espanhol": "Tú",
+    "portugues": "Você"
+  },
+  {
+    "ingles": "We",
+    "espanhol": "Nosotros",
+    "portugues": "Nós"
+  },
+  {
+    "ingles": "They",
+    "espanhol": "Ellos/Ellas",
+    "portugues": "Eles/Elas"
+  },
+  {
+    "ingles": "Water",
+    "espanhol": "Agua",
+    "portugues": "Água"
+  },
+  {
+    "ingles": "Yes",
+    "espanhol": "Sí",
+    "portugues": "Sim"
+  },
+  {
+    "ingles": "No",
+    "espanhol": "No",
+    "portugues": "Não"
+  },
+  {
+    "ingles": "Sorry",
+    "espanhol": "Disculpa",
+    "portugues": "Descupa"
+  },
+  {
+    "ingles": "Friend",
+    "espanhol": "Amigo",
+    "portugues": "Amigo/Amiga"
+  },
+  {
+    "ingles": "Man",
+    "espanhol": "Hombre",
+    "portugues": "Homem"
+  },
+  {
+    "ingles": "Woman",
+    "espanhol": "Mujer",
+    "portugues": "Mulher"
+  },
+  {
+    "ingles": "Black",
+    "espanhol": "Negro",
+    "portugues": "Preto"
+  },
+  {
+    "ingles": "White",
+    "espanhol": "Blanco",
+    "portugues": "Branco"
+  },
+  {
+    "ingles": "Blue",
+    "espanhol": "Azul",
+    "portugues": "Azul"
+  },
+  {
+    "ingles": "Green",
+    "espanhol": "Verde",
+    "portugues": "Verde"
+  },
+  {
+    "ingles": "Yellow",
+    "espanhol": "Amarilla",
+    "portugues": "Amarelo"
+  },
+  {
+    "ingles": "Red",
+    "espanhol": "Rojo",
+    "portugues": "Vermelho"
+  },
+  {
+    "ingles": "Purple",
+    "espanhol": "Morado",
+    "portugues": "Roxo"
+  },
+  {
+    "ingles": "Today",
+    "espanhol": "Hoy",
+    "portugues": "Hoje"
+  },
+  {
+    "ingles": "Yesterday",
+    "espanhol": "Ayer",
+    "portugues": "Ontem"
+  },
+  {
+    "ingles": "Tomorrow",
+    "espanhol": "Mañana",
+    "portugues": "Amanhã"
+  },
+  {
+    "ingles": "Monday",
+    "espanhol": "Lunes",
+    "portugues": "Segunda-feira"
+  },
+  {
+    "ingles": "Tuesday",
+    "espanhol": "Martes",
+    "portugues": "Terça-feira"
+  },
+  {
+    "ingles": "Wednesday",
+    "espanhol": "Miércoles",
+    "portugues": "Quarta-Feira"
+  },
+  {
+    "ingles": "Thursday",
+    "espanhol": "Jueves",
+    "portugues": "Quinta-feira"
+  },
+  {
+    "ingles": "Friday",
+    "espanhol": "Viernes",
+    "portugues": "Sexta-feira"
+  },
+  {
+    "ingles": "Saturday",
+    "espanhol": "Sábado",
+    "portugues": "Sábado"
+  },
+  {
+    "ingles": "Sunday",
+    "espanhol": "Domingo",
+    "portugues": "Domingo"
+  },
+  {
+    "ingles": "Family",
+    "espanhol": "Familia",
+    "portugues": "Família"
+  },
+  {
+    "ingles": "Food",
+    "espanhol": "Alimento",
+    "portugues": "Comida"
+  },
+  {
+    "ingles": "Bathroom / Restroom",
+    "espanhol": "Baño",
+    "portugues": "Banheiro"
+  },
+  {
+    "ingles": "Room",
+    "espanhol": "Habitación",
+    "portugues": "Quarto"
+  },
+  {
+    "ingles": "Room",
+    "espanhol": "Habitación",
+    "portugues": "Sala"
+  },
+  {
+    "ingles": "Kitchen",
+    "espanhol": "Cocina",
+    "portugues": "Cozinha"
+  },
+  {
+    "ingles": "Book",
+    "espanhol": "Libro",
+    "portugues": "Livro"
+  },
+  {
+    "ingles": "Bed",
+    "espanhol": "Cama",
+    "portugues": "Cama"
+  },
+  {
+    "ingles": "Table",
+    "espanhol": "Mesa",
+    "portugues": "Mesa"
+  },
+  {
+    "ingles": "House",
+    "espanhol": "Hogar",
+    "portugues": "Casa"
+  },
+  {
+    "ingles": "With",
+    "espanhol": "con",
+    "portugues": "Com"
+  }
+]
