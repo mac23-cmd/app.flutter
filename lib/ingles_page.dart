@@ -1,4 +1,4 @@
-// flutter run -d chrome 
+// flutter run -d chrome
 
 import 'dart:math';
 import 'package:flutter/material.dart';
@@ -16,8 +16,6 @@ class _InglesPageState extends State<InglesPage> {
 
   Map<String, dynamic>? cartaAtual;
 
-  bool respostaRevelada = false;
-
   final Random random = Random();
 
   String imagemFrente = '';
@@ -25,6 +23,11 @@ class _InglesPageState extends State<InglesPage> {
 
   int cartasRespondidas = 0;
   final int limiteCartas = 10;
+
+  // 0 = Carta
+  // 1 = Dificuldade
+  // 2 = Resultado
+  int etapa = 0;
 
   final List<Map<String, String>> modelosCartas = [
     {
@@ -45,160 +48,247 @@ class _InglesPageState extends State<InglesPage> {
     },
   ];
 
-  void finalizarRodada(List<dynamic> frases) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Rodada concluída!'),
-          content: const Text(
-            'Você respondeu às 10 cartas. '
-            'Deseja continuar jogando?',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                Navigator.pop(context);
-              },
-              child: const Text('Encerrar'),
-            ),
-
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-
-                setState(() {
-                  cartasRespondidas = 0;
-                  sortearCarta(frases);
-                });
-              },
-              child: const Text('Continuar'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   void initState() {
     super.initState();
-
-    // Busca as frases no GitHub
     frasesFuture = GithubApi.carregarFrases();
   }
 
+  // Sorteia uma frase e uma carta
   void sortearCarta(List<dynamic> frases) {
-    // Sorteia uma frase
     final indiceFrase = random.nextInt(frases.length);
 
     cartaAtual = Map<String, dynamic>.from(
       frases[indiceFrase],
     );
 
-    // Sorteia a cor da carta
     final indiceModelo = random.nextInt(modelosCartas.length);
 
     imagemFrente = modelosCartas[indiceModelo]['frente']!;
     imagemVerso = modelosCartas[indiceModelo]['verso']!;
+  }
 
-    respostaRevelada = false;
+  // Revela a resposta
+  void revelarResposta() {
+    setState(() {
+      etapa = 1;
+    });
+  }
+
+  // Escolhe a dificuldade e avança
+  void escolherDificuldade(List<dynamic> frases) {
+    setState(() {
+      cartasRespondidas++;
+
+      if (cartasRespondidas >= limiteCartas) {
+        etapa = 2;
+      } else {
+        sortearCarta(frases);
+        etapa = 0;
+      }
+    });
+  }
+
+  // Reinicia a rodada
+  void continuarRodada(List<dynamic> frases) {
+    setState(() {
+      cartasRespondidas = 0;
+      sortearCarta(frases);
+      etapa = 0;
+    });
+  }
+
+  // Volta para a página anterior
+  void voltarInicio() {
+    Navigator.pop(context);
+  }
+
+  // Botão de dificuldade
+  Widget botaoDificuldade(
+    String texto,
+    Color cor,
+    List<dynamic> frases,
+  ) {
+    return SizedBox(
+      width: 126,
+      height: 56,
+      child: ElevatedButton(
+        onPressed: () => escolherDificuldade(frases),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: cor,
+          foregroundColor: Colors.black,
+          elevation: 0,
+          shape: const StadiumBorder(),
+          padding: EdgeInsets.zero,
+        ),
+        child: Text(
+          texto,
+          style: const TextStyle(
+            fontSize: 16,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Inglês'),
-      ),
       backgroundColor: const Color(0xFFB7DCFE),
 
-      body: Stack(
-        children: [
-          Align(
-            alignment: Alignment.center,
-            child: Container(
-              width: 383,
-              height: 870,
-              decoration: BoxDecoration(
-                color: const Color(0xFFB7FBFE),
-                borderRadius: BorderRadius.circular(100),
-                boxShadow: const [
-                  BoxShadow(
-                    blurRadius: 10,
-                    offset: Offset(0, 5),
-                    color: Colors.black26,
-                  ),
-                ],
-              ),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Colors.black,
+          ),
+          onPressed: voltarInicio,
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.home,
+              color: Color(0xFF0645AD),
+              size: 30,
             ),
+            onPressed: voltarInicio,
+          ),
+        ],
+      ),
+
+      body: Center(
+        child: Container(
+          width: 383,
+          margin: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: const Color(0xFFB7FBFE),
+            borderRadius: BorderRadius.circular(60),
+            boxShadow: const [
+              BoxShadow(
+                blurRadius: 10,
+                offset: Offset(0, 5),
+                color: Colors.black26,
+              ),
+            ],
           ),
 
-          Center(
-            child: FutureBuilder<List<dynamic>>(
-              future: frasesFuture,
-              builder: (context, snapshot) {
+          child: FutureBuilder<List<dynamic>>(
+            future: frasesFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState ==
+                  ConnectionState.waiting) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
 
-                if (snapshot.connectionState ==
-                    ConnectionState.waiting) {
-                  return const CircularProgressIndicator();
-                }
-
-                if (snapshot.hasError) {
-                  return const Text(
+              if (snapshot.hasError) {
+                return const Center(
+                  child: Text(
                     'Erro ao carregar as frases do GitHub.',
-                  );
-                }
+                    textAlign: TextAlign.center,
+                  ),
+                );
+              }
 
-                if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return const Text(
-                    'Nenhuma frase encontrada.',
-                  );
-                }
+              if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                return const Center(
+                  child: Text('Nenhuma frase encontrada.'),
+                );
+              }
 
-                final frases = snapshot.data!;
+              final frases = snapshot.data!;
 
-                // Sorteia a primeira carta
-                if (cartaAtual == null) {
-                  sortearCarta(frases);
-                }
+              if (cartaAtual == null) {
+                sortearCarta(frases);
+              }
 
+              // TELA 1: CARTA EM INGLÊS
+              if (etapa == 0) {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-
-                    // IMAGEM DA CARTA
                     Stack(
                       alignment: Alignment.center,
                       children: [
                         Image.asset(
-                          respostaRevelada
-                              ? imagemVerso
-                              : imagemFrente,
-                          width: 220,
-                          height: 315,
+                          imagemFrente,
+                          width: 180,
+                          height: 260,
                           fit: BoxFit.fill,
                         ),
 
-                        // TEXTO NA FRENTE OU NO VERSO
                         Positioned(
-                          left: 30,
-                          right: 30,
-                          top: respostaRevelada ? 100 : 45,
-                          bottom: respostaRevelada ? 100 : 85,
+                          left: 25,
+                          right: 25,
+                          top: 45,
+                          bottom: 85,
                           child: Center(
                             child: Text(
-                              respostaRevelada
-                                  ? cartaAtual!['portugues'].toString()
-                                  : cartaAtual!['ingles'].toString(),
+                              cartaAtual!['ingles'].toString(),
                               textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: respostaRevelada
-                                    ? Colors.white
-                                    : Colors.black87,
-                                fontSize: 19,
+                              style: const TextStyle(
+                                color: Colors.black87,
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 30),
+
+                    ElevatedButton(
+                      onPressed: revelarResposta,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF718DB8),
+                        foregroundColor: Colors.black,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 22,
+                          vertical: 14,
+                        ),
+                      ),
+                      child: const Text(
+                        'Revelar resposta',
+                        style: TextStyle(fontSize: 16),
+                      ),
+                    ),
+                  ],
+                );
+              }
+
+              // TELA 2: RESPOSTA E DIFICULDADE
+              if (etapa == 1) {
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Image.asset(
+                          imagemVerso,
+                          width: 180,
+                          height: 260,
+                          fit: BoxFit.fill,
+                        ),
+
+                        Positioned(
+                          left: 25,
+                          right: 25,
+                          top: 85,
+                          bottom: 85,
+                          child: Center(
+                            child: Text(
+                              cartaAtual!['portugues'].toString(),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -209,46 +299,122 @@ class _InglesPageState extends State<InglesPage> {
 
                     const SizedBox(height: 25),
 
-                    // BOTÃO REVELAR RESPOSTA
-                    if (!respostaRevelada)
-                      ElevatedButton(
-                        onPressed: () {
-                          setState(() {
-                            respostaRevelada=true;
-                            cartasRespondidas++;
-                          });
-                        },
-                        child: const Text(
-                          'Revelar resposta',
+                    Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            botaoDificuldade(
+                              'Easy',
+                              const Color(0xFF10BD00),
+                              frases,
+                            ),
+                            botaoDificuldade(
+                              'Medium',
+                              const Color(0xFFDA8E00),
+                              frases,
+                            ),
+                          ],
                         ),
-                      ),
 
+                        const SizedBox(height: 36),
 
-                    // BOTÃO PRÓXIMA CARTA
-                    if (respostaRevelada)
-                      ElevatedButton(
-                        onPressed: () {
-                          if (cartasRespondidas >= limiteCartas) {
-                            finalizarRodada(frases);
-                          } else {
-                            setState(() {
-                              sortearCarta(frases);
-                            });
-                          }
-                        },
-                        child: Text(
-                          cartasRespondidas >= limiteCartas
-                              ? 'Finalizar rodada'
-                              : 'Próxima carta',
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            botaoDificuldade(
+                              'Hard',
+                              const Color(0xFFFF0000),
+                              frases,
+                            ),
+                            botaoDificuldade(
+                              'Insane',
+                              const Color(0xFF810000),
+                              frases,
+                            ),
+                          ],
                         ),
-                      ),
-
+                      ],
+                    ),
                   ],
                 );
-              },
-            ),
+              }
+
+              // TELA 3: RESULTADO
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'PARABÉNS!',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.deepPurple,
+                    ),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  const Text(
+                    'VOCÊ ARRASOU!',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.deepPurple,
+                    ),
+                  ),
+
+                  const SizedBox(height: 25),
+
+                  const Icon(
+                    Icons.emoji_events,
+                    size: 100,
+                    color: Colors.amber,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  Text(
+                    '$cartasRespondidas cartas concluídas!',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: voltarInicio,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF718DB8),
+                          foregroundColor: Colors.black,
+                        ),
+                        child: const Text('Início'),
+                      ),
+
+                      const SizedBox(width: 15),
+
+                      ElevatedButton(
+                        onPressed: () => continuarRodada(frases),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF718DB8),
+                          foregroundColor: Colors.black,
+                        ),
+                        child: const Text('Continuar'),
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            },
           ),
-        ],
+        ),
       ),
     );
   }
