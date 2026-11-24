@@ -97,3 +97,11 @@ flutter:
     - data/frases.csv
     - assets/download.jfif
     - assets/cerebro.png
+    - assets/carta_verde_frente.png
+    - assets/carta_verde_verso.png
+    - assets/carta_vermelha_frente.png
+    - assets/carta_vermelha_verso.png
+    - assets/carta_laranja_frente.png
+    - assets/carta_laranja_verso.png
+    - assets/carta_azul_frente.png
+    - assets/carta_azul_verso.png
