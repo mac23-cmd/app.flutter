@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:app/save_page.dart';
-import 'package:app/home_page.dart';
+import 'package:app/screens/save_page.dart';
+import 'package:app/screens/home_page.dart';
 
 class Pergunta1Page extends StatelessWidget{
   const Pergunta1Page({super.key});

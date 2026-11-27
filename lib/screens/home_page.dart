@@ -1,7 +1,7 @@
 
 // flutter run -d chrome
 
-import 'package:app/pergunta_page.dart';
+import 'package:app/screens/pergunta_page.dart';
 import 'package:flutter/material.dart';
 // ignore: unused_import
 import 'treino_page.dart';

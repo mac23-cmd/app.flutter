@@ -1,5 +1,5 @@
 
-import 'package:app/pergunta1_page.dart';
+import 'package:app/screens/pergunta1_page.dart';
 import 'package:flutter/material.dart';
 
 class PerguntaPage extends StatelessWidget {

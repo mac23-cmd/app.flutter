@@ -131,7 +131,7 @@ class _MyHomePageState extends State<MyHomePage> {
 // flutter run -d chrome
 
 import 'package:flutter/material.dart';
-import 'splash_scree.dart';
+import 'package:app/screens/splash_scree.dart';
 
 void main() {
   runApp(const MyApp());

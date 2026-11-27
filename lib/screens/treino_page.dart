@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'ingles_page.dart';
-import 'espanhol_page.dart';
+import 'package:app/screens/ingles_page.dart';
+import 'package:app/screens/espanhol_page.dart';
 
 class TreinoPage extends StatelessWidget {
   const TreinoPage({super.key});

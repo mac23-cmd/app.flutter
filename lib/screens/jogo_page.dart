@@ -1,17 +1,23 @@
-// flutter run -d chrome
 
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'github_api.dart';
+import 'package:app/github_api.dart';
 
-class InglesPage extends StatefulWidget {
-  const InglesPage({super.key});
+class JogoPage extends StatefulWidget {
+  final String idioma;
+  final String titulo;
+
+  const JogoPage({
+    super.key,
+    required this.idioma,
+    required this.titulo,
+  });
 
   @override
-  State<InglesPage> createState() => _InglesPageState();
+  State<JogoPage> createState() => _JogoPageState();
 }
 
-class _InglesPageState extends State<InglesPage> {
+class _JogoPageState extends State<JogoPage> {
   late Future<List<dynamic>> frasesFuture;
 
   Map<String, dynamic>? cartaAtual;
@@ -118,14 +124,14 @@ class _InglesPageState extends State<InglesPage> {
           backgroundColor: cor,
           foregroundColor: Colors.black,
           elevation: 0,
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(100),
+          ),
           padding: EdgeInsets.zero,
         ),
         child: Text(
           texto,
-          style: const TextStyle(
-            fontSize: 16,
-          ),
+          style: const TextStyle(fontSize: 16),
         ),
       ),
     );
@@ -137,6 +143,7 @@ class _InglesPageState extends State<InglesPage> {
       backgroundColor: const Color(0xFFB7DCFE),
 
       appBar: AppBar(
+        title: Text(widget.titulo),
         backgroundColor: Colors.white,
         automaticallyImplyLeading: false,
         leading: IconButton(
@@ -206,7 +213,10 @@ class _InglesPageState extends State<InglesPage> {
                 sortearCarta(frases);
               }
 
-              // TELA 1: CARTA EM INGLÊS
+              // Campo do idioma escolhido
+              final pergunta = cartaAtual![widget.idioma];
+
+              // TELA 1: CARTA
               if (etapa == 0) {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -228,7 +238,7 @@ class _InglesPageState extends State<InglesPage> {
                           bottom: 85,
                           child: Center(
                             child: Text(
-                              cartaAtual!['ingles'].toString(),
+                              pergunta.toString(),
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: Colors.black87,
@@ -302,7 +312,8 @@ class _InglesPageState extends State<InglesPage> {
                     Column(
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          mainAxisAlignment:
+                              MainAxisAlignment.spaceEvenly,
                           children: [
                             botaoDificuldade(
                               'Easy',
@@ -320,7 +331,8 @@ class _InglesPageState extends State<InglesPage> {
                         const SizedBox(height: 36),
 
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          mainAxisAlignment:
+                              MainAxisAlignment.spaceEvenly,
                           children: [
                             botaoDificuldade(
                               'Hard',
