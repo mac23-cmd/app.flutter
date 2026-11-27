@@ -1,6 +1,7 @@
 
 // flutter run -d chrome
 
+import 'package:app/theme/app_theme.dart';
 import 'package:app/screens/pergunta_page.dart';
 import 'package:flutter/material.dart';
 // ignore: unused_import
@@ -15,7 +16,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Education Card'),
       ),
-      backgroundColor: const Color(0xFFB7DCFE),
+      backgroundColor: AppColors.background,
 
       body: Stack(
         children: [
@@ -25,7 +26,7 @@ class HomePage extends StatelessWidget {
               width: 383,
               height: 870,
               decoration: BoxDecoration(
-                color: const Color(0xFFB7FBFE),
+                color: AppColors.panel,
                 borderRadius: BorderRadius.circular(100),
               ),
             ),
@@ -39,7 +40,7 @@ class HomePage extends StatelessWidget {
                 width: 291,
                 height: 174,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF586599),
+                  color: AppColors.welcomeCard,
                   borderRadius: const BorderRadius.all(
                     Radius.circular(100),
                   ),

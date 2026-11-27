@@ -1,5 +1,6 @@
 // flutter run -d chrome
 
+import 'package:app/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:app/screens/ingles_page.dart';
@@ -14,7 +15,7 @@ class TreinoPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Treino'),
       ),
-      backgroundColor: const Color(0xFFB7DCFE),
+      backgroundColor: AppColors.background,
       body: Stack(
         children: [
           Align(
@@ -23,7 +24,7 @@ class TreinoPage extends StatelessWidget {
               width: 383,
               height: 870,
               decoration: BoxDecoration(
-                color: const Color(0xFFB7FBFE),
+                color: AppColors.panel,
                 borderRadius: BorderRadius.circular(100),
                 boxShadow: const [
                   BoxShadow(
