@@ -1,7 +1,8 @@
 
 import 'package:flutter/material.dart';
+import 'package:app/services/perguntas_service.dart';
 
-class Pergunta1Page extends StatelessWidget {
+class Pergunta1Page extends StatefulWidget {
   final String ingles;
   final String espanhol;
   final String portugues;
@@ -12,6 +13,91 @@ class Pergunta1Page extends StatelessWidget {
     required this.espanhol,
     required this.portugues,
   });
+
+  @override
+  State<Pergunta1Page> createState() => _Pergunta1PageState();
+}
+
+class _Pergunta1PageState extends State<Pergunta1Page> {
+  bool enviando = false;
+
+  // Envia a pergunta para o servidor
+  Future<void> enviarPergunta() async {
+    if (enviando) return;
+
+    setState(() {
+      enviando = true;
+    });
+
+    try {
+      final mensagem = await PerguntasService.enviarPergunta(
+        ingles: widget.ingles,
+        espanhol: widget.espanhol,
+        portugues: widget.portugues,
+      );
+
+      if (!mounted) return;
+
+      // Fecha a página de confirmação
+      Navigator.pop(context);
+
+      // Exibe mensagem de sucesso
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(mensagem),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } catch (erro) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Erro ao enviar pergunta: ${erro.toString()}',
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          enviando = false;
+        });
+      }
+    }
+  }
+
+  // Diálogo de confirmação
+  void confirmarEnvio() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Salvar frase?'),
+          content: const Text(
+            'Deseja realmente enviar estas frases '
+            'para cadastro?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
+              child: const Text('Cancelar'),
+            ),
+            TextButton(
+              onPressed: () async {
+                Navigator.pop(dialogContext);
+                await enviarPergunta();
+              },
+              child: const Text('Confirmar'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,15 +180,15 @@ class Pergunta1Page extends StatelessWidget {
 
                     const SizedBox(height: 12),
 
-                    Text('Inglês: $ingles'),
+                    Text('Inglês: ${widget.ingles}'),
 
                     const SizedBox(height: 8),
 
-                    Text('Espanhol: $espanhol'),
+                    Text('Espanhol: ${widget.espanhol}'),
 
                     const SizedBox(height: 8),
 
-                    Text('Português: $portugues'),
+                    Text('Português: ${widget.portugues}'),
                   ],
                 ),
               ),
@@ -114,39 +200,7 @@ class Pergunta1Page extends StatelessWidget {
             child: Transform.translate(
               offset: const Offset(0, 350),
               child: GestureDetector(
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (dialogContext) {
-                      return AlertDialog(
-                        title: const Text('Salvar frase?'),
-                        content: const Text(
-                          'Deseja realmente enviar estas frases '
-                          'para cadastro?',
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(dialogContext);
-                            },
-                            child: const Text('Cancelar'),
-                          ),
-
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(dialogContext);
-
-                              // O salvamento será implementado
-                              // na próxima etapa.
-                            },
-                            child: const Text('Confirmar'),
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-
+                onTap: enviando ? null : confirmarEnvio,
                 child: Container(
                   width: 246,
                   height: 83,
@@ -154,14 +208,16 @@ class Pergunta1Page extends StatelessWidget {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(100),
                   ),
-                  child: const Center(
-                    child: Text(
-                      'Deseja salvar?',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                  child: Center(
+                    child: enviando
+                        ? const CircularProgressIndicator()
+                        : const Text(
+                            'Deseja salvar?',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                   ),
                 ),
               ),

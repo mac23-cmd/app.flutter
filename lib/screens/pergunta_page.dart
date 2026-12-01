@@ -108,6 +108,7 @@ class _PerguntaPageState extends State<PerguntaPage> {
                       // INGLÊS
                       TextFormField(
                         controller: inglesController,
+                        maxLength: 150,
                         decoration: const InputDecoration(
                           labelText: 'Frase em inglês',
                           border: OutlineInputBorder(),
@@ -126,6 +127,7 @@ class _PerguntaPageState extends State<PerguntaPage> {
                       // ESPANHOL
                       TextFormField(
                         controller: espanholController,
+                        maxLength: 150,
                         decoration: const InputDecoration(
                           labelText: 'Frase em espanhol',
                           border: OutlineInputBorder(),
@@ -144,6 +146,7 @@ class _PerguntaPageState extends State<PerguntaPage> {
                       // PORTUGUÊS
                       TextFormField(
                         controller: portuguesController,
+                        maxLength: 200,
                         decoration: const InputDecoration(
                           labelText: 'Tradução em português',
                           border: OutlineInputBorder(),

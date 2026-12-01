@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Arquivos privados do servidor
+servidor/.env
+servidor/node_modules/
