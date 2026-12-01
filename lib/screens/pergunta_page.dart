@@ -2,8 +2,49 @@
 import 'package:app/screens/pergunta1_page.dart';
 import 'package:flutter/material.dart';
 
-class PerguntaPage extends StatelessWidget {
+class PerguntaPage extends StatefulWidget {
   const PerguntaPage({super.key});
+
+  @override
+  State<PerguntaPage> createState() => _PerguntaPageState();
+}
+
+class _PerguntaPageState extends State<PerguntaPage> {
+
+  // Controladores dos campos
+  final inglesController = TextEditingController();
+  final espanholController = TextEditingController();
+  final portuguesController = TextEditingController();
+
+  // Identifica e valida o formulário
+  final formKey = GlobalKey<FormState>();
+
+  // Libera os controladores
+  @override
+  void dispose() {
+    inglesController.dispose();
+    espanholController.dispose();
+    portuguesController.dispose();
+
+    super.dispose();
+  }
+
+  // Avança somente se todos os campos forem válidos
+  void proximaPagina() {
+    if (formKey.currentState!.validate()) {
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => Pergunta1Page(
+            ingles: inglesController.text.trim(),
+            espanhol: espanholController.text.trim(),
+            portugues: portuguesController.text.trim(),
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,8 +53,10 @@ class PerguntaPage extends StatelessWidget {
         title: const Text('Perguntas'),
       ),
       backgroundColor: const Color(0xFFB7DCFE),
+
       body: Stack(
         children: [
+
           // PAINEL CENTRAL
           Align(
             alignment: Alignment.center,
@@ -34,96 +77,119 @@ class PerguntaPage extends StatelessWidget {
             ),
           ),
 
-          // TÍTULO DA TELA
+          // FORMULÁRIO
           Center(
             child: Transform.translate(
-              offset: Offset(0, -200),
+              offset: const Offset(0, -120),
               child: Container(
                 width: 300,
-                height: 240,
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Color(0xFFFFFFFF),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(10),
-                  ),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Column(
-                  children: [
-                    const Text(
-                      'Cadastrar frase',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
 
-                    const SizedBox(height: 20),
-
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: 'Frase em inglês',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: 'Frase em espanhol',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: 'Tradução em Português',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          Center(
-            child: Transform.translate(
-              offset: Offset(0, 200),
-              child: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context, 
-                    MaterialPageRoute(
-                      builder: (context) => const Pergunta1Page(),
-                    ),
-                  );
-                },
-                child: Container(
-                  width: 200,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    color: Color(0xFFFFFFFF),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(100),
-                    ),
-                  ),
-                  child: Row(
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const SizedBox(height: 30),
 
                       const Text(
-                        '       Proximo',
+                        'Cadastrar frase',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
 
-                      const SizedBox(height: 1),
-                      const Icon(
+                      const SizedBox(height: 20),
+
+                      // INGLÊS
+                      TextFormField(
+                        controller: inglesController,
+                        decoration: const InputDecoration(
+                          labelText: 'Frase em inglês',
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Digite a frase em inglês';
+                          }
+
+                          return null;
+                        },
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // ESPANHOL
+                      TextFormField(
+                        controller: espanholController,
+                        decoration: const InputDecoration(
+                          labelText: 'Frase em espanhol',
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Digite a frase em espanhol';
+                          }
+
+                          return null;
+                        },
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // PORTUGUÊS
+                      TextFormField(
+                        controller: portuguesController,
+                        decoration: const InputDecoration(
+                          labelText: 'Tradução em português',
+                          border: OutlineInputBorder(),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Digite a tradução em português';
+                          }
+
+                          return null;
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // BOTÃO PRÓXIMO
+          Center(
+            child: Transform.translate(
+              offset: const Offset(0, 300),
+              child: GestureDetector(
+                onTap: proximaPagina,
+                child: Container(
+                  width: 200,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Próximo',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      SizedBox(width: 8),
+
+                      Icon(
                         Icons.arrow_forward,
                         size: 28,
                       ),

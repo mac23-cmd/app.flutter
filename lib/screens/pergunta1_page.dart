@@ -1,7 +1,17 @@
+
 import 'package:flutter/material.dart';
 
-class Pergunta1Page extends StatelessWidget{
-  const Pergunta1Page({super.key});
+class Pergunta1Page extends StatelessWidget {
+  final String ingles;
+  final String espanhol;
+  final String portugues;
+
+  const Pergunta1Page({
+    super.key,
+    required this.ingles,
+    required this.espanhol,
+    required this.portugues,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -10,8 +20,10 @@ class Pergunta1Page extends StatelessWidget{
         title: const Text('Perguntas'),
       ),
       backgroundColor: const Color(0xFFB7DCFE),
+
       body: Stack(
         children: [
+          // PAINEL CENTRAL
           Align(
             alignment: Alignment.center,
             child: Container(
@@ -31,9 +43,10 @@ class Pergunta1Page extends StatelessWidget{
             ),
           ),
 
+          // TÍTULO
           Center(
             child: Transform.translate(
-              offset: Offset(0, -250),
+              offset: const Offset(0, -250),
               child: const Text(
                 'Education Card',
                 style: TextStyle(
@@ -45,78 +58,110 @@ class Pergunta1Page extends StatelessWidget{
             ),
           ),
 
+          // IMAGEM DO CÉREBRO
           Center(
             child: Transform.translate(
               offset: const Offset(0, -50),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Image(
-                    image: AssetImage('assets/cerebro.png'),
-                    width: 400,
-                    height: 300,
-                  ),
-                ],
+              child: Image.asset(
+                'assets/cerebro.png',
+                width: 400,
+                height: 300,
               ),
             ),
           ),
 
+          // CONFERÊNCIA DAS FRASES
           Center(
             child: Transform.translate(
-              offset: Offset(0, 200),
+              offset: const Offset(0, 130),
+              child: Container(
+                width: 300,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'Confira suas frases:',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Text('Inglês: $ingles'),
+
+                    const SizedBox(height: 8),
+
+                    Text('Espanhol: $espanhol'),
+
+                    const SizedBox(height: 8),
+
+                    Text('Português: $portugues'),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // BOTÃO DE CONFIRMAÇÃO
+          Center(
+            child: Transform.translate(
+              offset: const Offset(0, 350),
               child: GestureDetector(
                 onTap: () {
                   showDialog(
-                    context: context, 
-                    builder: (context) {
+                    context: context,
+                    builder: (dialogContext) {
                       return AlertDialog(
-                        title: const Text('Salvar Frase?'),
+                        title: const Text('Salvar frase?'),
                         content: const Text(
-                          'Deseja realmente salvar esta frase?',
+                          'Deseja realmente enviar estas frases '
+                          'para cadastro?',
                         ),
                         actions: [
                           TextButton(
                             onPressed: () {
-                              Navigator.pop(context);
+                              Navigator.pop(dialogContext);
                             },
                             child: const Text('Cancelar'),
                           ),
 
                           TextButton(
                             onPressed: () {
-                              Navigator.pop(context);
+                              Navigator.pop(dialogContext);
 
-                              Navigator.pop(context);
-
-                              // Aqui ficará o código para salvar a frase.
+                              // O salvamento será implementado
+                              // na próxima etapa.
                             },
-                            child: const Text('Salvar'),
+                            child: const Text('Confirmar'),
                           ),
                         ],
                       );
-                    }
+                    },
                   );
                 },
-                  child: Container(
+
+                child: Container(
                   width: 246,
                   height: 83,
                   decoration: BoxDecoration(
-                    color: Color(0xFFFFFFFF),
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(100),
-                    ),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(100),
                   ),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 30),
-                      const Text(
-                        'Deseja salvar?',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
+                  child: const Center(
+                    child: Text(
+                      'Deseja salvar?',
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
